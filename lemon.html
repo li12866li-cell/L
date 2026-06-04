@@ -1,0 +1,1882 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>柠檬籽的生命乐章 · 互动自然叙事艺术</title>
+  
+  <!-- Import elegant serifs for visual pair representation -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;500;700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Absolute reset and variables */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    :root {
+      --color-bg: #070913;
+      --color-mud: #271d15;
+      --color-text-dim: rgba(255, 255, 255, 0.22);
+      --color-text-high: #fef08a; /* yellow-200 */
+      --color-accent: #facc15; /* yellow-400 */
+      --font-serif: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+      --font-sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: #e2e8f0;
+      font-family: var(--font-serif);
+      overflow: hidden;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-col: column;
+      justify-content: space-between;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Immersive atmospheric starry overlay bg */
+    .sky-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 25%, rgba(26, 42, 86, 0.45) 0%, rgba(7, 9, 19, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+      transition: background 6s ease-in-out;
+    }
+
+    .harvest-glow {
+      background: radial-gradient(circle at 50% 25%, rgba(133, 90, 42, 0.5) 0%, rgba(7, 9, 19, 0) 80%);
+    }
+
+    /* Star dust */
+    .star-bg {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(white, rgba(255,255,255,.2) 1px, transparent 2px);
+      background-size: 240px 240px;
+      opacity: 0.15;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Elegant layout headers */
+    header {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 40;
+      font-family: var(--font-sans);
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(250, 204, 21, 0.3);
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .logo-title {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title h1 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: #fafaf9;
+    }
+
+    .logo-title span {
+      font-size: 9px;
+      font-family: var(--font-sans);
+      color: rgba(255,255,255,0.4);
+      letter-spacing: 0.1em;
+      margin-top: 2px;
+    }
+
+    .back-btn {
+      padding: 8px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      background: rgba(15, 23, 42, 0.5);
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .back-btn:hover {
+      color: #fafafa;
+      border-color: rgba(250, 204, 21, 0.4);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(250, 204, 21, 0.08);
+    }
+
+    /* Interactive Voice Prompt area & Story text card */
+    .story-viewport {
+      position: absolute;
+      top: 15vh;
+      left: 5%;
+      right: 5%;
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      pointer-events: none;
+    }
+
+    /* Speech indicator */
+    .indicator-pill {
+      align-self: center;
+      padding: 6px 14px;
+      border-radius: 30px;
+      background: rgba(254, 240, 138, 0.08);
+      border: 1.5px solid rgba(254, 240, 138, 0.12);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: var(--font-sans);
+    }
+
+    .indicator-pill:hover {
+      background: rgba(254, 240, 138, 0.15);
+      border-color: rgba(254, 240, 138, 0.3);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #eab308;
+      position: relative;
+    }
+
+    .pulse-dot.recording::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px solid #eab308;
+      animation: mic-ripple 1.5s infinite;
+    }
+
+    @keyframes mic-ripple {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    .indicator-text {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: #fef08a;
+      text-transform: uppercase;
+    }
+
+    /* Paragraph elements */
+    .story-wrapper {
+      padding: 24px;
+      position: relative;
+    }
+
+    .story-sentence {
+      font-size: 18px;
+         line-height: 2.2;
+      letter-spacing: 0.15em;
+      color: var(--color-text-dim);
+      transition: color 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+      display: none;
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    .story-sentence.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+      animation: fade-up 0.8s forwards cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes fade-up {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Light up individual character */
+    .char {
+      display: inline-block;
+      transition: color 0.6s ease, text-shadow 0.6s ease;
+      position: relative;
+    }
+
+    .char.highlight {
+      color: var(--color-text-high);
+      text-shadow: 0 0 12px rgba(254, 240, 138, 0.4);
+      font-weight: 500;
+    }
+
+    /* Step Dots Navigation */
+    .controls-deck {
+      position: absolute;
+      bottom: 28px;
+      left: 24px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-sans);
+    }
+
+    .bullets {
+      display: flex;
+      gap: 10px;
+    }
+
+    .bullet {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bullet.active {
+      background: var(--color-accent);
+      transform: scale(1.3);
+      box-shadow: 0 0 10px var(--color-accent);
+    }
+
+    /* Main canvas overlays */
+    #art-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+    }
+
+    /* Glowing Audio and ambient buttons */
+    .audio-toggle-btn {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      z-index: 40;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+
+    .audio-toggle-btn:hover {
+      color: #fafafa;
+      transform: scale(1.1);
+      border-color: rgba(250, 204, 21, 0.3);
+    }
+
+    .audio-toggle-btn.playing {
+      color: var(--color-accent);
+      border-color: rgba(250, 204, 21, 0.4);
+      box-shadow: 0 0 15px rgba(250, 204, 21, 0.15);
+    }
+
+    /* Harvesting wisdom button */
+    .harvest-btn-container {
+      position: absolute;
+      bottom: 15vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 30;
+      display: none;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+      pointer-events: auto;
+    }
+
+    .harvest-btn-container.show {
+      display: block;
+      opacity: 1;
+    }
+
+    .harvest-btn {
+      padding: 14px 28px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #facc15 0%, #ca8a04 100%);
+      color: #0c0a09;
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(202, 138, 4, 0.3), 0 0 15px rgba(254, 240, 138, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: float-breath 3s ease-in-out infinite;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .harvest-btn:hover {
+      transform: translate(-50%, -2px) scale(1.05) !important; /* Keep center alignment override */
+      box-shadow: 0 15px 35px rgba(202, 138, 4, 0.5), 0 0 25px rgba(254, 240, 138, 0.6);
+    }
+
+    @keyframes float-breath {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Modal dialog styles (Glassmorphism) */
+    .dialog-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 10, 0.8);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      padding: 24px;
+    }
+
+    .dialog-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .wisdom-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px solid rgba(250, 204, 21, 0.2);
+         width: 100%;
+      max-width: 500px;
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(250, 204, 21, 0.05);
+      transform: scale(0.9);
+      opacity: 0;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .dialog-overlay.open .wisdom-card {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .wisdom-title-decor {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .wisdom-title-decor::before, .wisdom-title-decor::after {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: rgba(250,204,21,0.3);
+    }
+
+    .wisdom-text {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 2;
+      color: #fafaf9;
+      font-weight: 500;
+      margin-bottom: 28px;
+      text-align: justify;
+      text-align-last: center;
+    }
+
+    .wisdom-loader {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 2px solid rgba(250, 204, 21, 0.1);
+      border-top-color: var(--color-accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .retry-group {
+      margin-top: 10px;
+    }
+
+    .dialog-btn {
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: #94a3b8;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+
+    .dialog-btn:hover {
+      background: rgba(250,204,21,0.1);
+      border-color: rgba(250,204,21,0.3);
+      color: var(--color-accent);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.05);
+      color: #64748b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255,255,255,0.08);
+      color: #fafafa;
+    }
+
+    /* Auto mode tag */
+    .auto-tag {
+      font-size: 9px;
+      font-family: var(--font-sans);
+      color: rgba(255,255,255,0.3);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      font-weight: bold;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sky glow backdrop -->
+  <div class="sky-glow" id="sky-glow-layer"></div>
+  <div class="star-bg"></div>
+
+  <!-- Ambient Header -->
+  <header>
+    <div class="logo-area">
+      <div class="logo-icon">🍋</div>
+      <div class="logo-title">
+        <h1>Celestial Orchard</h1>
+        <span>一粒柠檬籽的自然旅途</span>
+      </div>
+    </div>
+    
+    <!-- Link back to React parent space -->
+    <a href="/" class="back-btn" id="leave-orchard-link">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+      返回星轨星空
+    </a>
+  </header>
+
+  <!-- Interactive Story text viewport -->
+  <div class="story-viewport">
+    
+    <!-- Speech pill triggers microphone and displays audio status -->
+    <div class="indicator-pill" id="voice-anchor-pill">
+      <div class="pulse-dot" id="voice-dot"></div>
+      <span class="indicator-text" id="voice-status-lbl">正在初始化声波...</span>
+      <span class="auto-tag" id="narrative-tag" style="display:none;">自然演绎</span>
+    </div>
+
+    <!-- Active Sentence highlighting area -->
+    <div class="story-wrapper" id="sentences-carousel">
+      <!-- Sentences are built dynamically with wrapped spans for each letter in JS -->
+    </div>
+  </div>
+
+  <!-- Dynamic Growing Garden Canvas -->
+  <canvas id="art-canvas"></canvas>
+
+  <!-- Harvest Wisdom Floating Button -->
+  <div class="harvest-btn-container" id="harvest-deck">
+    <button class="harvest-btn" id="harvest-btn-ui">
+      ✨ 采摘一颗智慧柠檬
+    </button>
+  </div>
+
+  <!-- Navigation Dots Carousel -->
+  <div class="controls-deck">
+    <div class="bullets" id="bullets-container">
+      <div class="bullet" data-step="0"></div>
+      <div class="bullet" data-step="1"></div>
+      <div class="bullet" data-step="2"></div>
+      <div class="bullet" data-step="3"></div>
+      <div class="bullet" data-step="4"></div>
+    </div>
+  </div>
+
+  <!-- Healing audio toggle button -->
+  <button class="audio-toggle-btn" id="ambient-noise-trigger" title="开启自然疗愈之声">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sound-off-svg"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" opacity="0.1"/></svg>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="sound-on-svg" style="display:none;"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+  </button>
+
+  <!-- Ethereal glassmorphism dialog modal -->
+  <div class="dialog-overlay" id="dialog-overlay-shutter">
+    <div class="wisdom-card">
+      <button class="modal-close" id="modal-dismis-cross">&times;</button>
+      <div class="wisdom-title-decor">Aether Orange Wisdom · 智慧之叶</div>
+      
+      <!-- Content switch slot -->
+      <div id="wisdom-modal-content">
+        <div class="wisdom-loader">
+          <div class="spinner"></div>
+          <p style="font-size: 13px; font-family: var(--font-sans); color: #94a3b8; letter-spacing: 0.1em;">正在汲取柠檬养分，探寻心海回响...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- 1. Sound Synthesis Engine (Web Audio API) ---
+    class AtmosphericAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.rainBufferSource = null;
+        this.windBufferSource = null;
+        this.rainGainNode = null;
+        this.windGainNode = null;
+        this.beeOscillator1 = null;
+        this.beeOscillator2 = null;
+        this.beeGainNode = null;
+        this.isAudioStarted = false;
+      }
+
+      init() {
+        if (this.isAudioStarted) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        
+        try {
+          this.ctx = new AudioCtx();
+          this.setupAmbience();
+          this.isAudioStarted = true;
+          console.log("Healing Audio Engine successfully initialized.");
+        } catch (e) {
+          console.error("Web Audio API not supported or blocked by browser policies.", e);
+        }
+      }
+
+      setupAmbience() {
+        if (!this.ctx) return;
+
+        // Generate pink-white noise for rain and wind
+        const bufferSize = 3 * this.ctx.sampleRate;
+        const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const dataArr = noiseBuffer.getChannelData(0);
+        
+        // Custom noise generation (pink-tinted)
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          dataArr[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
+          dataArr[i] *= 0.11; // normalise volume
+          b6 = white * 0.115926;
+        }
+
+        // 1. Setup Rain Synth
+        this.rainBufferSource = this.ctx.createBufferSource();
+        this.rainBufferSource.buffer = noiseBuffer;
+        this.rainBufferSource.loop = true;
+
+        const rainFilter = this.ctx.createBiquadFilter();
+        rainFilter.type = 'bandpass';
+        rainFilter.frequency.setValueAtTime(1200, this.ctx.currentTime);
+        rainFilter.Q.setValueAtTime(1.5, this.ctx.currentTime);
+
+        this.rainGainNode = this.ctx.createGain();
+        this.rainGainNode.gain.setValueAtTime(0, this.ctx.currentTime);
+
+        this.rainBufferSource.connect(rainFilter);
+        rainFilter.connect(this.rainGainNode);
+        this.rainGainNode.connect(this.ctx.destination);
+        this.rainBufferSource.start(0);
+
+        // 2. Setup Breezy Wind Synth
+        this.windBufferSource = this.ctx.createBufferSource();
+        this.windBufferSource.buffer = noiseBuffer;
+        this.windBufferSource.loop = true;
+
+        this.windFilter = this.ctx.createBiquadFilter();
+        this.windFilter.type = 'lowpass';
+        this.windFilter.frequency.setValueAtTime(240, this.ctx.currentTime);
+        this.windFilter.Q.setValueAtTime(4.0, this.ctx.currentTime);
+
+        this.windGainNode = this.ctx.createGain();
+        this.windGainNode.gain.setValueAtTime(0.06, this.ctx.currentTime); // Soft background whisper
+
+        this.windBufferSource.connect(this.windFilter);
+        this.windFilter.connect(this.windGainNode);
+        this.windGainNode.connect(this.ctx.destination);
+        this.windBufferSource.start(0);
+
+        // Slow cinematic automatic oscillation of breeze sweeps
+        this.sweepWindBreeze();
+      }
+
+      sweepWindBreeze() {
+        if (!this.ctx || !this.isAudioStarted) return;
+        const now = this.ctx.currentTime;
+        // Slowly glide wind frequency based on sinusoidal curve
+        const wave = 180 + Math.sin(now * 0.3) * 90;
+        this.windFilter.frequency.setValueAtTime(wave, now);
+        
+        // Randomise wind volume slightly to simulate natural gusts
+        const windVolume = 0.04 + Math.sin(now * 0.45) * 0.030;
+        this.windGainNode.gain.setValueAtTime(windVolume, now);
+
+        setTimeout(() => this.sweepWindBreeze(), 100);
+      }
+
+      setRainProgress(volTarget) {
+        if (!this.ctx || !this.rainGainNode) return;
+        const now = this.ctx.currentTime;
+        this.rainGainNode.gain.linearRampToValueAtTime(volTarget * 0.16, now + 2.0);
+      }
+
+      playTingChime(freq = 523.25) { // default C5
+        if (!this.ctx) return;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const delay = this.ctx.createDelay();
+        const delayGain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+
+        gain.gain.setValueAtTime(0.001, this.ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.24, this.ctx.currentTime + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 1.8);
+
+        // Feedback delay for glassy echo effects
+        delay.delayTime.setValueAtTime(0.35, this.ctx.currentTime);
+        delayGain.gain.setValueAtTime(0.3, this.ctx.currentTime);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        // Delay loop integration
+        gain.connect(delay);
+        delay.connect(delayGain);
+        delayGain.connect(this.ctx.destination);
+        delayGain.connect(delay); // loop back
+
+        osc.start();
+        osc.stop(this.ctx.currentTime + 2.0);
+      }
+
+      startBumblebeeSwarm() {
+        if (!this.ctx || this.beeGainNode) return;
+
+        this.beeGainNode = this.ctx.createGain();
+        this.beeGainNode.gain.setValueAtTime(0.001, this.ctx.currentTime);
+        this.beeGainNode.gain.linearRampToValueAtTime(0.05, this.ctx.currentTime + 3.0);
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(220, this.ctx.currentTime);
+
+        // Detuned two sawtooth oscillators for sweet organic warm vibration hum
+        this.beeOscillator1 = this.ctx.createOscillator();
+        this.beeOscillator1.type = 'sawtooth';
+        this.beeOscillator1.frequency.setValueAtTime(115, this.ctx.currentTime);
+
+        this.beeOscillator2 = this.ctx.createOscillator();
+        this.beeOscillator2.type = 'sawtooth';
+        this.beeOscillator2.frequency.setValueAtTime(118, this.ctx.currentTime);
+
+        this.beeOscillator1.connect(filter);
+        this.beeOscillator2.connect(filter);
+        filter.connect(this.beeGainNode);
+        this.beeGainNode.connect(this.ctx.destination);
+
+        this.beeOscillator1.start(0);
+        this.beeOscillator2.start(0);
+      }
+
+      stopBumblebeeSwarm() {
+        if (!this.ctx || !this.beeGainNode) return;
+        const now = this.ctx.currentTime;
+        this.beeGainNode.gain.linearRampToValueAtTime(0.001, now + 1.5);
+        setTimeout(() => {
+          if (this.beeOscillator1) { this.beeOscillator1.stop(); this.beeOscillator1 = null; }
+          if (this.beeOscillator2) { this.beeOscillator2.stop(); this.beeOscillator2 = null; }
+          this.beeGainNode = null;
+        }, 1600);
+      }
+
+      suspend() {
+        if (this.ctx) {
+          this.ctx.suspend();
+        }
+      }
+
+      resume() {
+        if (this.ctx) {
+          this.ctx.resume();
+        }
+      }
+    }
+
+    const soundEngine = new AtmosphericAudioEngine();
+
+
+    // --- 2. Narrative Theme Text configurations ---
+    const STORY_段落 = [
+      "在松软的果园泥土中，藏着一粒柠檬籽。",
+      "一阵清凉的夏雨过后，金灿灿的阳光洒满大地。",
+      "吸足了水分的幼苗，悄悄地钻出了地面。它一天天长高，变成了一棵枝繁叶茂的小树。",
+      "不久后，树上开出了一簇簇洁白的小花，贪玩的小蜜蜂闻香而来，在树上忙碌地飞舞。",
+      "到了丰收的季节，枝丫间挂满了酸甜多汁的黄柠檬。"
+    ];
+
+    // Substep triggers mapping
+    const KEYWORDS_TO_STEPS = [
+      ["松软", "果园", "泥土", "藏着", "柠檬籽", "种子"],
+      ["清凉", "夏雨", "雨后", "阳光", "金灿灿", "洒满", "大地"],
+      ["水分", "幼苗", "悄悄", "钻出", "地面", "长高", "小树", "枝繁叶茂"],
+      ["白花", "小花", "洁白", "蜜蜂", "贪玩", "闻香", "飞舞", "忙碌"],
+      ["丰收", "季节", "枝丫", "挂满", "酸甜", "多汁", "柠檬", "黄柠檬"]
+    ];
+
+    let currentStep = 0;
+    let spokenSentenceCharsCount = 0;
+
+
+    // --- 3. Speech Recognition Controller & Autoplay Fallback ---
+    let recognition = null;
+    let isRecogActive = false;
+    let silenceTimeout = null;
+    let autoplayFallbackActive = false;
+    let autoplayTimer = null;
+    const AUTOPLAY_STEP_DURATION = 9200; // 9.2s per stage
+
+    function triggerAutoplayFallback() {
+      if (autoplayFallbackActive) return;
+      autoplayFallbackActive = true;
+      document.getElementById('narrative-tag').style.display = 'inline-block';
+      document.getElementById('narrative-tag').innerText = "自动播放模式";
+      updateStatusDisplay("麦克风不可用，已转换为自然流转模式");
+      
+      // Cancel speech if any
+      try {
+        if (recognition) recognition.abort();
+      } catch(e){}
+
+      advanceAutoplayLoop();
+    }
+
+    function advanceAutoplayLoop() {
+      if (autoplayTimer) clearTimeout(autoplayTimer);
+      
+      // Auto-increment the characters index in active block
+      let charIndex = 0;
+      const targetTxt = STORY_段落[currentStep];
+      
+      const charTimer = setInterval(() => {
+        const spanChars = document.querySelectorAll(`#sentence-${currentStep} .char`);
+        if (charIndex < spanChars.length) {
+          spanChars[charIndex].classList.add('highlight');
+          charIndex++;
+          // Trigger light chime on auto highlights periodically
+          if (charIndex % 4 === 0) {
+            soundEngine.playTingChime(400 + (charIndex * 15));
+          }
+        } else {
+          clearInterval(charTimer);
+        }
+      }, 180);
+
+      autoplayTimer = setTimeout(() => {
+        if (currentStep < STORY_段落.length - 1) {
+          const finishedIndex = currentStep;
+          onStepTransition(currentStep + 1);
+          triggerPhysicsTextDrop(finishedIndex);
+          advanceAutoplayLoop();
+        } else {
+          // Last stage auto-filled
+          triggerPhysicsTextDrop(STORY_段落.length - 1);
+          onExperienceComplete();
+        }
+      }, AUTOPLAY_STEP_DURATION);
+    }
+
+    function initSpeechEngine() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        console.warn("Speech Recognition API unsupported on this browser. Falling back to autoplay.");
+        triggerAutoplayFallback();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = 'zh-CN';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+
+      recognition.onstart = () => {
+        isRecogActive = true;
+        document.getElementById('voice-dot').classList.add('recording');
+        updateStatusDisplay("聆听轻颂中，请朗读高亮句子...");
+        resetSilenceTracker();
+      };
+
+      recognition.onresult = (event) => {
+        resetSilenceTracker();
+        
+        let interimTranscript = '';
+        let finalTranscript = '';
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interimTranscript += event.results[i][0].transcript;
+          }
+        }
+
+        const cleanSpeech = (finalTranscript + interimTranscript).trim();
+        parseSpokenStream(cleanSpeech);
+      };
+
+      recognition.onerror = (err) => {
+        console.error("Speech Recognition encountered error:", err.error);
+        if (err.error === 'not-allowed') {
+          triggerAutoplayFallback();
+        }
+      };
+
+      recognition.onend = () => {
+        isRecogActive = false;
+        document.getElementById('voice-dot').classList.remove('recording');
+        
+        // Auto-restart if we haven't switched to autoplay or completed experience
+        if (!autoplayFallbackActive && currentStep < STORY_段落.length) {
+          try {
+            recognition.start();
+          } catch(e) {}
+        }
+      };
+
+      // Attempt start
+      try {
+        recognition.start();
+      } catch(e) {
+        triggerAutoplayFallback();
+      }
+    }
+
+    function resetSilenceTracker() {
+      if (silenceTimeout) clearTimeout(silenceTimeout);
+      // If user remains quiet for 12 seconds in manual mode, fallback to autoplay automatically
+      silenceTimeout = setTimeout(() => {
+        if (!autoplayFallbackActive) {
+          console.log("Inactivity detected. Transitioning to automatic playback.");
+          triggerAutoplayFallback();
+        }
+      }, 12000);
+    }
+
+    function updateStatusDisplay(txt) {
+      document.getElementById('voice-status-lbl').innerText = txt;
+    }
+
+    // Dynamic stream parser compared with target sentence
+    function parseSpokenStream(spokenStr) {
+      if (autoplayFallbackActive) return;
+      
+      const targetTxt = STORY_段落[currentStep];
+      let matchCount = 0;
+      
+      // Match characters in the exact sentence
+      const charSpans = document.querySelectorAll(`#sentence-${currentStep} .char`);
+      
+      // We look for direct substring matching or keywords to skip forward
+      let foundMatchingKeyword = false;
+      const currentKeywords = KEYWORDS_TO_STEPS[currentStep];
+      for (const kw of currentKeywords) {
+        if (spokenStr.includes(kw)) {
+          foundMatchingKeyword = true;
+          break;
+        }
+      }
+
+      // Check character overlaps
+      let lastMatchIdx = -1;
+      for (let i = 0; i < targetTxt.length; i++) {
+        const char = targetTxt[i];
+        if (spokenStr.includes(char)) {
+          matchCount++;
+          // High chance of sequential ordering
+          charSpans[i].classList.add('highlight');
+          
+          if (matchCount % 5 === 0 && lastMatchIdx !== i) {
+            soundEngine.playTingChime(380 + (matchCount * 20));
+            lastMatchIdx = i;
+          }
+        }
+      }
+
+      const matchRatio = matchCount / targetTxt.length;
+      
+      // Trigger criteria met for next paragraph
+      if (matchRatio > 0.65 || foundMatchingKeyword) {
+        // Fast fill remaining highlights in active block
+        charSpans.forEach(span => span.classList.add('highlight'));
+        
+        if (currentStep < STORY_段落.length - 1) {
+          const completedIdx = currentStep;
+          onStepTransition(currentStep + 1);
+          triggerPhysicsTextDrop(completedIdx);
+        } else {
+          // Absolute system completion
+          triggerPhysicsTextDrop(STORY_段落.length - 1);
+          onExperienceComplete();
+        }
+      }
+    }
+
+    // Trigger state progressions
+    function onStepTransition(nextIdx) {
+      currentStep = nextIdx;
+      
+      // Update Bullets UI
+      document.querySelectorAll('.bullet').forEach((bullet, idx) => {
+        if (idx === currentStep) bullet.classList.add('active');
+        else bullet.classList.remove('active');
+      });
+
+      // Update Carousel cards
+      const container = document.getElementById('sentences-carousel');
+      document.querySelectorAll('.story-sentence').forEach((node, idx) => {
+        if (idx === currentStep) {
+          node.classList.add('active');
+        } else {
+          node.classList.remove('active');
+        }
+      });
+
+      // Ambient sounds adjustments mapped cleanly
+      if (currentStep === 1) { // "夏雨"
+        soundEngine.setRainProgress(1.0); // Rain starts pouring
+        document.getElementById('sky-glow-layer').style.background = "radial-gradient(circle at 50% 25%, rgba(31, 41, 55, 0.6) 0%, rgba(7, 9, 19, 0) 70%)";
+      } else if (currentStep === 2) {
+        soundEngine.setRainProgress(0.15); // Rain lessons
+        audioRainRateTarget = 4; // Fewer rain particles
+        document.getElementById('sky-glow-layer').style.background = "radial-gradient(circle at 50% 25%, rgba(202, 138, 4, 0.4) 0%, rgba(7, 9, 19, 0) 75%)"; 
+      } else if (currentStep === 3) {
+        soundEngine.setRainProgress(0); // Rain stops
+        audioRainRateTarget = 0;
+        soundEngine.startBumblebeeSwarm(); // Bees wake up
+        document.getElementById('sky-glow-layer').style.background = "radial-gradient(circle at 50% 25%, rgba(6, 95, 70, 0.35) 0%, rgba(7, 9, 19, 0) 80%)";
+      } else if (currentStep === 4) { // Harvest Yellow Gold
+        soundEngine.stopBumblebeeSwarm();
+        document.getElementById('sky-glow-layer').classList.add('harvest-glow');
+        document.getElementById('sky-glow-layer').style.background = "radial-gradient(circle at 50% 25%, rgba(234, 179, 8, 0.55) 0%, rgba(7, 9, 19, 0) 80%)";
+      }
+
+      // Easing-in elements growth
+      growTriggersMap[currentStep] = true;
+      soundEngine.playTingChime(261.63 + (nextIdx * 60)); // Beautiful harmonic chord progression
+    }
+
+
+    // --- 4. Interactive Physics: Splitting and Falling text ---
+    const textParticles = [];
+
+    function triggerPhysicsTextDrop(finishIdx) {
+      // Find all DOM char spans from finished block
+      const spans = document.querySelectorAll(`#sentence-${finishIdx} .char`);
+      spans.forEach(span => {
+        const r = span.getBoundingClientRect();
+        // Skip hidden element coordinate offsets
+        if (r.width === 0) return;
+
+        // Generate particle representations
+        const p = {
+          char: span.innerText,
+          x: r.left + (r.width / 2),
+          y: r.top + (r.height / 2),
+          vx: (Math.random() - 0.5) * 2.5,
+          vy: -Math.random() * 2 - 1.5,
+          gravity: 0.12,
+          alpha: 1.0,
+          scale: 1.0,
+          angle: 0,
+          vAngle: (Math.random() - 0.5) * 0.08
+        };
+        textParticles.push(p);
+      });
+
+      // Dim and hide paragraph
+      const sNode = document.getElementById(`sentence-${finishIdx}`);
+      if (sNode) {
+        sNode.style.transition = "opacity 0.6s ease";
+        sNode.style.opacity = 0;
+      }
+    }
+
+
+    // --- 5. Custom procedural Canvas: Lemon Orchard Generative Artwork ---
+    const canvas = document. artCanvas = document.getElementById('art-canvas');
+    const ctx = canvas.getContext('2d');
+
+    // Handle high DPI retina display sizing configurations
+    let dpr = window.devicePixelRatio || 1;
+    function resizeCanvas() {
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    // Procedural Tree nodes & growth dynamics
+    class SpringSolver {
+      constructor(tension = 80, friction = 10, val = 0) {
+        this.tension = tension;
+        this.friction = friction;
+        this.value = val;
+        this.target = 0;
+        this.velocity = 0;
+      }
+      update(dt) {
+        const force = (this.target - this.value) * this.tension;
+        const accel = force - this.velocity * this.friction;
+        this.velocity += accel * dt;
+        this.value += this.velocity * dt;
+      }
+    }
+
+    class TreeNode {
+      constructor(x, y, angle, maxLen, thickness, depth) {
+        this.startX = x;
+        this.startY = y;
+        this.angle = angle;
+        this.maxLen = maxLen;
+        this.thickness = thickness;
+        this.depth = depth;
+        
+        // Easing grow spring
+        this.springLen = new SpringSolver(40 + (depth * 20), 8 + depth, 0);
+        this.children = [];
+        this.leaves = [];
+        this.flowers = [];
+        this.fruits = [];
+      }
+    }
+
+    let treeRoot = null;
+    let growTriggersMap = { 0: true, 1: false, 2: false, 3: false, 4: false };
+
+    // Create the recursive fractal layout at startup
+    function buildProceduralTree(node, depth, maxDepth) {
+      if (depth >= maxDepth) return;
+      
+      // Standard branching offsets
+      const numBranches = (depth === 0) ? 2 : (Math.random() > 0.4 ? 3 : 2);
+      
+      for (let i = 0; i < numBranches; i++) {
+        let branchAngle = node.angle;
+        if (numBranches === 2) {
+          branchAngle += (i === 0 ? -0.32 : 0.32) + (Math.random() - 0.5) * 0.08;
+        } else {
+          branchAngle += (i === 0 ? -0.42 : (i === 1 ? 0 : 0.42)) + (Math.random() - 0.5) * 0.06;
+        }
+
+        const lenScale = 0.68 + Math.random() * 0.12;
+        const targetLen = node.maxLen * lenScale;
+        const subThickness = Math.max(1, node.thickness * 0.65);
+        
+        const childNode = new TreeNode(0, 0, branchAngle, targetLen, subThickness, depth + 1);
+        node.children.push(childNode);
+        
+        // Leaf spawning on secondary outer twigs
+        if (depth >= 2) {
+          const leafCount = 1 + Math.floor(Math.random() * 2);
+          for (let k = 0; k < leafCount; k++) {
+            childNode.leaves.push({
+              angleOffset: (Math.random() - 0.5) * 1.5,
+              springScale: new SpringSolver(50, 9, 0),
+              color: `hsl(${95 + Math.random() * 30}, ${45 + Math.random() * 20}%, ${28 + Math.random() * 15}%)`,
+              targetScale: 12 + Math.random() * 8
+            });
+          }
+
+          // Sprouting beautiful flowers
+          if (Math.random() < 0.4) {
+            childNode.flowers.push({
+              springScale: new SpringSolver(40, 8, 0),
+              isWithered: false,
+              witherY: 0,
+              witherAlpha: 1.0,
+              witherXOffset: 0
+            });
+          }
+
+          // Fruits
+          childNode.fruits.push({
+            springScale: new SpringSolver(25, 7, 0),
+            ripeness: new SpringSolver(12, 6, 0), // color from green to yellow
+            targetSize: 18 + Math.random() * 8
+          });
+        }
+
+        buildProceduralTree(childNode, depth + 1, maxDepth);
+      }
+    }
+
+    function initTreeStructure() {
+      // Root placement slightly above the fertile mud curve
+      treeRoot = new TreeNode(window.innerWidth / 2, window.innerHeight - 130, -Math.PI / 2, 85, 14, 0);
+      buildProceduralTree(treeRoot, 0, 5);
+    }
+    initTreeStructure();
+
+    // Constant environment variables
+    const rainParticles = [];
+    const sunDustParticles = [];
+    const beeSwarm = [];
+
+    // Seed variables inside mud
+    const seedPulseSpring = new SpringSolver(25, 5, 0.4);
+    seedPulseSpring.target = 1.0;
+
+    // Mud fertile Bezier control points
+    function getMudHeight(x) {
+      return window.innerHeight - 130 + Math.sin(x * 0.005) * 15;
+    }
+
+    // Spawn 2d ambient weather components
+    for (let r = 0; r < 140; r++) {
+      rainParticles.push({
+        x: Math.random() * window.innerWidth,
+        y: -100 - Math.random() * window.innerHeight,
+        vy: 11 + Math.random() * 5,
+        length: 12 + Math.random() * 12,
+        alpha: 0.15 + Math.random() * 0.2
+      });
+    }
+
+    for (let d = 0; d < 40; d++) {
+      sunDustParticles.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.6,
+        vy: -0.2 - Math.random() * 0.6,
+        size: 1.5 + Math.random() * 3,
+        alpha: 0.1 + Math.random() * 0.35
+      });
+    }
+
+    // Bees spawning
+    for (let b = 0; b < 4; b++) {
+      beeSwarm.push({
+        x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+        y: window.innerHeight * 0.5 + (Math.random() - 0.5) * 100,
+        targetX: window.innerWidth / 2,
+        targetY: window.innerHeight * 0.5,
+        vx: 0,
+        vy: 0,
+        wingJitter: 0,
+        speed: 0.05 + Math.random() * 0.03
+      });
+    }
+
+    let globalAnimateTimer = 0;
+    let audioRainRateTarget = 0; // Starts silent
+    let audioRainRateCurrent = 0;
+
+    // --- 6. Main requestAnimationFrame render loop ---
+    function executeMainThreadLoop() {
+      globalAnimateTimer++;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      // A. Draw Sunshine radial halos
+      drawAtmosphericSunlight();
+
+      // B. Draw Mud Curve
+      drawFertileMud();
+
+      // C. Handle Sprout seed at stage 0
+      drawLuminousSeed();
+
+      // D. Draw and progress recursive Tree branches
+      if (treeRoot) {
+        animateAndDrawNode(treeRoot, window.innerWidth / 2, window.innerHeight - 130, -Math.PI / 2);
+      }
+
+      // E. Draw falling weather (Rain) and Sun ray dust
+      drawWeatherRain();
+      drawSunDust();
+
+      // F. Bumblebees flying dynamics
+      if (currentStep >= 3) {
+        drawBumblebees();
+      }
+
+      // G. Draw text floating particles
+      drawTextParticles();
+
+      requestAnimationFrame(executeMainThreadLoop);
+    }
+
+    function drawAtmosphericSunlight() {
+      // Soft radial beams drifting
+      const pulseGlow = 0.2 + Math.sin(globalAnimateTimer * 0.015) * 0.05;
+      const gradient = ctx.createRadialGradient(
+        window.innerWidth * 0.85, 100, 10,
+        window.innerWidth * 0.80, 150, 450
+      );
+      
+      if (currentStep >= 4) { // Harvest warm amber
+        gradient.addColorStop(0, `rgba(250, 204, 21, ${pulseGlow + 0.2})`);
+        gradient.addColorStop(0.5, 'rgba(234, 140, 8, 0.08)');
+        gradient.addColorStop(1, 'rgba(7, 9, 19, 0)');
+      } else {
+        gradient.addColorStop(0, `rgba(186, 230, 253, ${pulseGlow})`); // Soft spring light
+        gradient.addColorStop(0.6, 'rgba(30, 41, 59, 0.04)');
+        gradient.addColorStop(1, 'rgba(7, 9, 19, 0)');
+      }
+      
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+    }
+
+    function drawFertileMud() {
+      ctx.save();
+      const mudGrad = ctx.createLinearGradient(0, window.innerHeight - 160, 0, window.innerHeight);
+      mudGrad.addColorStop(0, '#271d15'); // Rich soil cap
+      mudGrad.addColorStop(1, '#0c0a09'); // Abyss base
+      
+      ctx.fillStyle = mudGrad;
+      ctx.beginPath();
+      ctx.moveTo(0, window.innerHeight);
+      for (let x = 0; x <= window.innerWidth; x += 30) {
+        ctx.lineTo(x, getMudHeight(x));
+      }
+      ctx.lineTo(window.innerWidth, window.innerHeight);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawLuminousSeed() {
+      if (growTriggersMap[2]) return; // Seed has sprouted, hide under mud
+      
+      seedPulseSpring.update(0.016);
+      // Breathing pulse width
+      if (Math.abs(seedPulseSpring.target - seedPulseSpring.value) < 0.05) {
+        seedPulseSpring.target = seedPulseSpring.target === 1.0 ? 0.4 : 1.0;
+      }
+
+      const seedX = window.innerWidth / 2;
+      const seedY = window.innerHeight - 120; // nestled under surface
+
+      ctx.save();
+      
+      // Radiating ring pulse
+      const radius = 25 - (seedPulseSpring.value * 12);
+      ctx.strokeStyle = `rgba(254, 240, 138, ${seedPulseSpring.value * 0.45})`;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(seedX, seedY, radius, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Seed core
+      ctx.fillStyle = '#eab308';
+      ctx.shadowBlur = 15;
+      ctx.shadowColor = '#facc15';
+      ctx.beginPath();
+      ctx.ellipse(seedX, seedY, 7, 10, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Dynamic recursive drawer of fractal limbs
+    function animateAndDrawNode(node, startX, startY, parentAngle) {
+      node.startX = startX;
+      node.startY = startY;
+
+      // Update grow spring target according to step triggers
+      let nodeCanGrow = false;
+      if (node.depth === 0) nodeCanGrow = growTriggersMap[2]; // Level 2 triggers sprout
+      else if (node.depth === 1) nodeCanGrow = growTriggersMap[2] && treeRoot.springLen.value > treeRoot.maxLen * 0.45;
+      else if (node.depth === 2) nodeCanGrow = growTriggersMap[2] && treeRoot.springLen.value > treeRoot.maxLen * 0.8;
+      else nodeCanGrow = growTriggersMap[3]; // Flowers & Outer branches level 3 triggers remaining canopy
+
+      node.springLen.target = nodeCanGrow ? node.maxLen : 0;
+      node.springLen.update(0.014);
+
+      if (node.springLen.value < 1.0) return; // Not yet sprouted
+
+      // Draw branch line
+      // Smooth sine swaying for plant branches simulating natural breeze
+      const swayFactor = 0.0006 * (5 - node.depth) * Math.sin(globalAnimateTimer * 0.015 + node.depth * 0.5);
+      const activeAngle = node.angle + swayFactor;
+      
+      const endX = startX + Math.cos(activeAngle) * node.springLen.value;
+      const endY = startY + Math.sin(activeAngle) * node.springLen.value;
+
+      ctx.save();
+      ctx.strokeStyle = `rgba(50, 42, 35, ${0.45 + (1 - node.depth/6) * 0.55})`;
+      ctx.lineWidth = node.thickness;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(endX, endY);
+      ctx.stroke();
+      ctx.restore();
+
+      // Child Branch render
+      node.children.forEach(child => {
+        animateAndDrawNode(child, endX, endY, activeAngle);
+      });
+
+      // Leaves drawing once the branch has grown close to its target
+      if (node.springLen.value > node.maxLen * 0.8) {
+        
+        // 1. Draw Leaves
+        node.leaves.forEach((leaf, idx) => {
+          leaf.springScale.target = 1.0;
+          leaf.springScale.update(0.015);
+
+          const curScale = leaf.springScale.value * leaf.targetScale;
+          if (curScale > 1) {
+            ctx.save();
+            ctx.translate(endX, endY);
+            ctx.rotate(activeAngle + leaf.angleOffset);
+            
+            ctx.fillStyle = leaf.color;
+            ctx.shadowBlur = currentStep >= 4 ? 4 : 0;
+            ctx.shadowColor = '#eab308';
+            ctx.beginPath();
+            ctx.ellipse(curScale, 0, curScale, curScale * 0.45, 0.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        });
+
+        // 2. Draw white clustering Flowers (Stage 3)
+        if (currentStep >= 3) {
+          node.flowers.forEach(flw => {
+            if (currentStep >= 4) {
+              // Flower is withering and falling down
+              flw.isWithered = true;
+              flw.witherY += 2.5; // fall speed
+              flw.witherXOffset += Math.sin(flw.witherY * 0.04) * 0.4;
+              flw.witherAlpha -= 0.008;
+            }
+
+            flw.springScale.target = flw.isWithered ? 0 : 1.0;
+            flw.springScale.update(0.016);
+
+            const fScale = flw.isWithered ? flw.springScale.value : flw.springScale.value * 7;
+            const drawX = flw.isWithered ? endX + flw.witherXOffset : endX;
+            const drawY = flw.isWithered ? endY + flw.witherY : endY;
+
+            if (fScale > 0.5 && (!flw.isWithered || flw.witherAlpha > 0.02)) {
+              ctx.save();
+              ctx.translate(drawX, drawY);
+              ctx.globalAlpha = flw.isWithered ? flw.witherAlpha : 1.0;
+              
+              // 5 pure white delicate petals
+              ctx.fillStyle = '#fafaf9';
+              for (let p = 0; p < 5; p++) {
+                ctx.rotate((Math.PI * 2) / 5);
+                ctx.beginPath();
+                ctx.ellipse(fScale * 0.8, 0, fScale, fScale * 0.6, 0.1, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              // Yellow center
+              ctx.fillStyle = '#facc15';
+              ctx.beginPath();
+              ctx.arc(0, 0, fScale * 0.4, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.restore();
+            }
+          });
+        }
+
+        // 3. Fruits growing & ripening (Stage 4)
+        if (currentStep >= 4) {
+          node.fruits.forEach(fr => {
+            fr.springScale.target = 1.0;
+            fr.springScale.update(0.01); // Lemons grow slowly and majestic
+
+            fr.ripeness.target = 1.0;
+            fr.ripeness.update(0.006); // color-shift
+
+            const size = fr.springScale.value * fr.targetSize;
+            if (size > 2) {
+              ctx.save();
+              ctx.translate(endX, endY + size * 0.5);
+              ctx.rotate(swayFactor * 2); // Heavy fruit has more inertia sway
+
+              // Linear colour-shift gradient from fresh lime green to honey yellow
+              const greenComp = Math.floor(180 - fr.ripeness.value * 50);
+              const yellowComp = Math.floor(60 + fr.ripeness.value * 140);
+              const lemonHue = `rgb(${yellowComp}, ${greenComp}, 40)`;
+
+              // Draw Lemon body
+              ctx.fillStyle = lemonHue;
+              ctx.shadowBlur = 12;
+              ctx.shadowColor = `rgba(${yellowComp}, ${greenComp}, 40, ${0.2 + fr.ripeness.value * 0.35})`;
+              
+              ctx.beginPath();
+              ctx.ellipse(0, 0, size * 0.8, size * 1.1, 0, 0, Math.PI * 2); // Oval lemon
+              ctx.fill();
+
+              // Tiny lemon nipples at ends
+              ctx.fillStyle = lemonHue;
+              ctx.beginPath();
+              ctx.arc(0, size * 1.15, size * 0.2, 0, Math.PI * 2);
+              ctx.arc(0, -size * 1.15, size * 0.2, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.restore();
+            }
+          });
+        }
+
+      }
+    }
+
+    function drawWeatherRain() {
+      // Audio sweep rain simulation
+      audioRainRateCurrent += (audioRainRateTarget - audioRainRateCurrent) * 0.05;
+      
+      // Only render rain particles when rain target is active (step 1 and parts of 2)
+      if (audioRainRateCurrent > 0.05) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(186, 230, 253, 0.45)';
+        ctx.lineWidth = 1.0;
+        ctx.lineCap = 'round';
+
+        const activeCount = Math.floor(rainParticles.length * audioRainRateCurrent);
+        for (let i = 0; i < activeCount; i++) {
+          const pt = rainParticles[i];
+          pt.y += pt.vy;
+          
+          const maxSoilY = getMudHeight(pt.x);
+          if (pt.y > maxSoilY) {
+            // hit ground trigger
+            pt.y = -50 - Math.random() * 200;
+            pt.x = Math.random() * window.innerWidth;
+          }
+
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y);
+          ctx.lineTo(pt.x - 1, pt.y + pt.length);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+
+    function drawSunDust() {
+      ctx.save();
+      for (let i = 0; i < sunDustParticles.length; i++) {
+        const pt = sunDustParticles[i];
+        pt.x += pt.vx;
+        pt.y += pt.vy;
+
+        // Reset if drifted off screen
+        if (pt.y < -30) pt.y = window.innerHeight + 30;
+        if (pt.x < -30) pt.x = window.innerWidth + 30;
+        if (pt.x > window.innerWidth + 30) pt.x = -30;
+
+        // Gentle breathing pulsing glow
+        const glowPulse = pt.alpha * (0.8 + Math.sin(globalAnimateTimer * 0.01 + i) * 0.22);
+        
+        ctx.fillStyle = currentStep >= 4 ? `rgba(253, 224, 71, ${glowPulse})` : `rgba(240, 249, 255, ${glowPulse})`;
+        ctx.shadowBlur = currentStep >= 4 ? 6 : 0;
+        ctx.shadowColor = '#eab308';
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    function drawBumblebees() {
+      ctx.save();
+      beeSwarm.forEach((bee, i) => {
+        // Simple random flight movement around canopy center
+        if (globalAnimateTimer % 80 === 0 || Math.abs(bee.x - bee.targetX) < 15) {
+          bee.targetX = window.innerWidth / 2 + (Math.random() - 0.5) * 320;
+          bee.targetY = window.innerHeight * 0.45 + (Math.random() - 0.5) * 200;
+        }
+
+        bee.vx += (bee.targetX - bee.x) * bee.speed;
+        bee.vy += (bee.targetY - bee.y) * bee.speed;
+        // Drag
+        bee.vx *= 0.85;
+        bee.vy *= 0.85;
+
+        bee.x += bee.vx;
+        bee.y += bee.vy;
+
+        // Micro flappings values
+        bee.wingJitter = Math.sin(globalAnimateTimer * 1.3) * 0.8;
+
+        // Draw bee body
+        ctx.save();
+        ctx.translate(bee.x, bee.y);
+        
+        // face vector path
+        if (bee.vx < 0) ctx.scale(-1, 1);
+
+        // Body oval
+        ctx.fillStyle = '#facc15'; // Yellow
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 7, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Dark striped abdomen rings
+        ctx.fillStyle = '#1e293b';
+        ctx.fillRect(-2, -5, 2.5, 10);
+        ctx.fillRect(2, -5, 2.5, 10);
+
+        // Buzzing Wings
+        ctx.save();
+        ctx.translate(-2, -3);
+        ctx.rotate(bee.wingJitter);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+        ctx.strokeStyle = 'rgba(219, 234, 254, 0.4)';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.ellipse(0, -6, 2, 5, -0.4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        ctx.restore();
+      });
+      ctx.restore();
+    }
+
+    function drawTextParticles() {
+      ctx.save();
+      ctx.font = `20px ${getComputedStyle(document.body).getPropertyValue('--font-serif') || "Georgia"}`;
+      ctx.fontStyle = 'italic';
+      
+      for (let i = textParticles.length - 1; i >= 0; i--) {
+        const p = textParticles[i];
+        p.x += p.vx + Math.sin(p.y * 0.05 + globalAnimateTimer * 0.03) * 0.35; // gentle autumn wind swing
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.angle += p.vAngle;
+
+        // Hit muddy hill dissolve
+        const maxHt = getMudHeight(p.x);
+        if (p.y >= maxHt) {
+          p.y = maxHt;
+          p.vx = 0;
+          p.vy = 0;
+          p.alpha -= 0.015; // melt into field
+        }
+
+        if (p.alpha > 0.01) {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = `rgba(254, 240, 138, ${p.alpha * 0.8})`; // soft light yellow text
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = `rgba(254, 240, 138, ${p.alpha * 0.3})`;
+          ctx.fillText(p.char, -10, 5);
+          ctx.restore();
+        } else {
+          // Remove dead sediment
+          textParticles.splice(i, 1);
+        }
+      }
+      ctx.restore();
+    }
+
+
+    // --- 7. Experience completion, custom buttons, & Gemini AI ---
+    function onExperienceComplete() {
+      updateStatusDisplay("万物生长，大美不言。旅程完满。");
+      document.getElementById('voice-dot').classList.remove('recording');
+
+      // Trigger harvest floating badge entrance with staggering delay
+      setTimeout(() => {
+        document.getElementById('harvest-deck').classList.add('show');
+        soundEngine.playTingChime(523.25); // high C note echo
+        setTimeout(() => soundEngine.playTingChime(659.25), 250); // E5 chord completion
+      }, 1600);
+    }
+
+    // Interactive button event listeners
+    document.getElementById('harvest-btn-ui').addEventListener('click', () => {
+      openWisdomOverlay();
+    });
+
+    document.getElementById('modal-dismis-cross').addEventListener('click', () => {
+      closeWisdomOverlay();
+    });
+
+    function openWisdomOverlay() {
+      document.getElementById('dialog-overlay-shutter').classList.add('open');
+      soundEngine.playTingChime(587.33); // D5 chime
+      fetchWisdomWithRetries();
+    }
+
+    function closeWisdomOverlay() {
+      document.getElementById('dialog-overlay-shutter').classList.remove('open');
+    }
+
+    // Fetch wisdom with Exponential Backoff retry mechanics
+    async function fetchWisdomWithRetries(attempt = 0) {
+      const parentContainer = document.getElementById('wisdom-modal-content');
+      
+      // Set to loader layout initial
+      parentContainer.innerHTML = `
+        <div class="wisdom-loader">
+          <div class="spinner"></div>
+          <p style="font-size: 13px; font-family: var(--font-sans); color: #94a3b8; letter-spacing: 0.1em;">正在聆听柠檬树的悠远耳语... (第 ${attempt + 1} 次溯源)</p>
+        </div>
+      `;
+
+      try {
+        const res = await fetch('/api/gemini/lemon', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+
+        if (!res.ok) {
+          throw new Error(`Server returned error code: ${res.status}`);
+        }
+
+        const data = await res.json();
+        if (data.error) {
+          throw new Error(data.error);
+        }
+
+        // Successfully loaded!
+        const parsedText = data.text || "耐心生长的人，终将亲手采摘起命运丰腴甜美的金色柠檬。";
+        parentContainer.innerHTML = `
+          <div class="wisdom-text">
+            「 ${parsedText} 」
+          </div>
+          <button class="dialog-btn" onclick="closeWisdomOverlay()">心领神会</button>
+        `;
+        soundEngine.playTingChime(783.99); // high G5 chime
+
+      } catch (error) {
+        console.error("Failed fetching wisdom quotation. Error info: ", error);
+        
+        // Retry logic with Exponential Backoff
+        if (attempt < 3) {
+          // Calculate wait delay: e.g. 1.5s, 3s, 6s...
+          const backoffDelay = Math.pow(2, attempt) * 1500;
+          parentContainer.innerHTML = `
+            <div class="wisdom-loader">
+              <div class="spinner" style="border-top-color: #fca5a5;"></div>
+              <p style="font-size: 12px; font-family: var(--font-sans); color: #f87171; letter-spacing: 0.05em; line-height: 1.6;">
+                星脉拥堵，正在自我重组通路... <br>
+                将在 ${backoffDelay/1000} 秒后重新召唤
+              </p>
+            </div>
+          `;
+          setTimeout(() => fetchWisdomWithRetries(attempt + 1), backoffDelay);
+        } else {
+          // Exhausted, display nice fallback with interactive retry button
+          parentContainer.innerHTML = `
+            <div class="wisdom-text" style="font-size: 16px; color: #cbd5e1; line-height: 1.8;">
+              「 花开无意，果熟有时。自然的韵律从不由时间的拥挤而焦躁。让我们在安静深呼吸之后，重试前行。 」
+            </div>
+            <div class="retry-group">
+              <button class="dialog-btn" onclick="fetchWisdomWithRetries(0)" style="border-color: rgba(250, 204, 21, 0.4); color: var(--color-accent); margin-right: 12px;">重连星盘</button>
+              <button class="dialog-btn" onclick="closeWisdomOverlay()">随遇而安</button>
+            </div>
+          `;
+        }
+      }
+    }
+
+
+    // --- 8. Bullet list & Carousel builders in DOM ---
+    function initializeDOMStory() {
+      const carousel = document.getElementById('sentences-carousel');
+      STORY_段落.forEach((txt, idx) => {
+        const sDiv = document.createElement('div');
+        sDiv.className = `story-sentence ${idx === 0 ? 'active' : ''}`;
+        sDiv.id = `sentence-${idx}`;
+        
+        // Wrap every char in span for highlighters
+        for (const char of txt) {
+          const sSpan = document.createElement('span');
+          sSpan.className = 'char';
+          sSpan.innerText = char;
+          sDiv.appendChild(sSpan);
+        }
+        carousel.appendChild(sDiv);
+      });
+
+      // Ambient dots triggers
+      document.querySelectorAll('.bullet').forEach(bullet => {
+        bullet.addEventListener('click', (e) => {
+          const targetStep = parseInt(e.target.getAttribute('data-step'));
+          
+          if (targetStep !== currentStep) {
+            // Trigger physical particle drop on active sentences
+            triggerPhysicsTextDrop(currentStep);
+            onStepTransition(targetStep);
+            
+            // Advance auto play progress timer if active
+            if (autoplayFallbackActive) {
+              advanceAutoplayLoop();
+            }
+          }
+        });
+      });
+    }
+
+
+    // --- 9. Music Sound Switchers & Main initialization ---
+    const soundBtn = document.getElementById('ambient-noise-trigger');
+    soundBtn.addEventListener('click', () => {
+      if (!soundEngine.isAudioStarted) {
+        soundEngine.init();
+        soundBtn.classList.add('playing');
+        document.getElementById('sound-off-svg').style.display = 'none';
+        document.getElementById('sound-on-svg').style.display = 'block';
+        
+        // Mapped rain startup trigger progress
+        if (currentStep >= 1 && currentStep <= 2) {
+          soundEngine.setRainProgress(currentStep === 1 ? 1.0 : 0.15);
+        }
+        if (currentStep >= 3) {
+          soundEngine.startBumblebeeSwarm();
+        }
+      } else {
+        if (soundEngine.ctx.state === 'running') {
+          soundEngine.suspend();
+          soundBtn.classList.remove('playing');
+          document.getElementById('sound-off-svg').style.display = 'block';
+          document.getElementById('sound-on-svg').style.display = 'none';
+        } else {
+          soundEngine.resume();
+          soundBtn.classList.add('playing');
+          document.getElementById('sound-off-svg').style.display = 'none';
+          document.getElementById('sound-on-svg').style.display = 'block';
+        }
+      }
+    });
+
+    // Run when Document loads
+    initializeDOMStory();
+    executeMainThreadLoop();
+
+    // Start listening on anchor click
+    document.getElementById('voice-anchor-pill').addEventListener('click', () => {
+      // Lazy init first
+      soundEngine.init();
+      if (!isRecogActive && !autoplayFallbackActive) {
+        initSpeechEngine();
+      }
+    });
+
+    // Auto trigger speech initialization after small elegant pause
+    setTimeout(() => {
+      updateStatusDisplay("点击此按钮开启语音领读 (Speech Trigger)");
+    }, 2000);
+  </script>
+</body>
+</html>

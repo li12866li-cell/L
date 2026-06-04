@@ -1,0 +1,8 @@
+{
+  "name": "Remix: 3D Immersive Book Selection Space",
+  "description": "An interactive 3D WebGL bookshelf featuring floating books, seamless camera zooms, procedural ambient soundscapes, and an elegant immersive reading interface with fluid scrolling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
